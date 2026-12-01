@@ -1,0 +1,72 @@
+﻿name: Cloud Container Deploy & Health Monitor
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'server/**'
+      - 'Dockerfile'
+      - '.github/workflows/cloud-deploy-monitor.yml'
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  issues: write
+
+jobs:
+  build-and-deploy:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Production Container Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/qkrdmsrj/eunseo:latest
+            ghcr.io/qkrdmsrj/eunseo:sha-${{ github.sha }}
+
+      - name: Trigger Cloud Deployment (Render Deploy Hook)
+        if: secrets.RENDER_DEPLOY_HOOK != ''
+        run: |
+          curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+
+  healthcheck-monitoring:
+    needs: [build-and-deploy]
+    if: always() && secrets.CLOUD_HEALTH_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for container startup
+        run: sleep 15
+
+      - name: Check Cloud Health Endpoint
+        id: health
+        run: |
+          STATUS=$(curl -s -o response.json -w "%{http_code}" "${{ secrets.CLOUD_HEALTH_URL }}")
+          echo "HTTP Status: $STATUS"
+          cat response.json
+          if [ "$STATUS" != "200" ]; then
+            echo "health_failed=true" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
+      - name: Alert Issue on Healthcheck Failure
+        if: failure()
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "[Alert] 클라우드 서비스 헬스체크 실패 감지"
+          content-filepath: ./response.json
+          labels: monitoring, incident
