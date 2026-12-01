@@ -1,6 +1,6 @@
 ﻿{
   "name": "@qkrdmsrj/eunseo-pkg",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OSS 9th week GitHub Packages demo",
   "main": "index.js",
   "scripts": {
