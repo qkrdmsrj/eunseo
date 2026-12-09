@@ -1,47 +1,47 @@
-# 08. 湲곗닠 ?ㅽ깮
+# 08. 기술 스택
 
-| ?쒗뭹 | 踰꾩쟾 | 理쒖쥌 ?섏젙 | 愿??媛??|
+| 제품 | 버전 | 최종 수정 | 관련 가설 |
 |---|---|---|---|
-| CartPulse | 0.2 | 2026-12-09 | ?꾩껜 |
+| CartPulse | 0.2 | 2026-12-09 | 전체 |
 
-## 1. ?꾪궎?띿쿂 媛쒖슂
+## 1. 아키텍처 개요
 
 ```mermaid
 flowchart LR
-  U[紐⑤컮?????ъ슜?? --> FE[GitHub Pages<br/>CartPulse UI]
+  U[모바일/웹 사용자] --> FE[GitHub Pages<br/>CartPulse UI]
   FE --> API[Node.js API on Render.com<br/>featureFlags & orderService]
   API --> LOG[(JSONL Experiment Logs)]
   GH[GitHub Actions<br/>Jest / Playwright / Metrics] --> API
-  GH --> ISSUE[GitHub Issues<br/>二쇨컙 由ы룷??& ?ㅽ뿕 諛깅줈洹?
+  GH --> ISSUE[GitHub Issues<br/>주간 리포트 & 실험 백로그]
 ```
 
-## 2. 怨꾩링蹂??ㅽ깮
+## 2. 계층별 스택
 
-| 怨꾩링 | ?좏깮 | ?좏깮 洹쇨굅(MVP 愿?? | 寃?좏븳 ???| ??鍮꾩슜(?덉긽) | 由ъ뒪??/ ?꾪솚 議곌굔 |
+| 계층 | 선택 | 선택 근거(MVP 관점) | 검토한 대안 | 월 비용(예상) | 리스크 / 전환 조건 |
 |---|---|---|---|---|---|
-| ?꾨줎?몄뿏??| Vanilla JS + HTML/CSS (GitHub Pages) | 湲곗〈 10二쇱감 諛고룷 ?뚯씠?꾨씪?몄쓣 洹몃?濡??ъ궗?⑺빐 蹂꾨룄 鍮뚮뱶 吏???놁씠 2?????꾨줈洹몃젅??諛?UI 諛고룷 媛??| Next.js on Vercel (SSR怨?而댄룷?뚰듃 ?앺깭怨꾧? 醫뗭쑝??珥덇린 ?ㅼ젙 諛?踰덈뱾 鍮뚮뱶 ?ㅻ쾭?ㅻ뱶 議댁옱) | $0 (GitHub Pages 臾대즺, 2026-12-09 ?뺤씤) | ?곹깭 愿由??붾㈃??5媛??댁긽?쇰줈 ?섏뼱?섎㈃ MS2?먯꽌 React/Vite濡??꾪솚 |
-| 諛깆뿏??/ API | Node.js 20 (`server/app.js`, `orderService.js`) | 湲곗〈 ?좎씤쨌諛곗넚鍮꽷룹옱怨?TDD 紐⑤뱢怨?100% ?명솚?섎ŉ ?몃? ?섏〈???놁씠 媛蹂띻쾶 API ?뺤옣 媛??| Python FastAPI (?곗씠??遺꾩꽍 ?곕룞???좊━?섎굹 湲곗〈 Node.js 肄붾뱶踰좎씠???ъ옉??鍮꾩슜 諛쒖깮) | $0 (Render Free Web Service, 2026-12-09 ?뺤씤) | ?숈떆 ?묒냽??500紐?珥덇낵 ?먮뒗 肄쒕뱶 ?ㅽ???吏??遺덈쭔 10% ?댁긽 ???좊즺 ?뚮옖($7/?? ?꾪솚 |
-| ?곗씠?????| JSONL ?뚯씪 濡쒓렇 + PostgreSQL(Supabase Free ?뺤옣 ?鍮? | 珥덇린 10~100紐??ㅽ뿕 ?④퀎?먯꽌 ?ㅽ궎留?留덉씠洹몃젅?댁뀡 ?놁씠 ?대깽?맞룹＜臾?濡쒓렇瑜?利됱떆 ?곸옱?섍퀬 Git 異붿쟻 媛??| MongoDB Atlas (臾몄꽌????μ씠 ?몃━?섎굹 愿怨꾪삎 二쇰Ц/?ш퀬 ?뺥빀??荑쇰━??遺덈━) | $0 (濡쒖뺄/Git ???諛?Supabase Free 500MB, 2026-12-09 ?뺤씤) | ?쇱씪 二쇰Ц 1,000嫄?珥덇낵 ?먮뒗 ?ㅼ쨷 ?몄뒪?댁뒪 ?ㅼ??쇱븘????Supabase PostgreSQL濡??닿? |
-| ?몄쬆 | 寃쎈웾 ?몄뀡/UUID ?좏겙 + VIP Allowlist ?섍꼍蹂??| 鍮꾪쉶?먃룰컙??二쇰Ц???덉슜??泥?援щℓ ?댄깉??留됯퀬 `userId` ?댁떛留뚯쑝濡??쇨????ㅽ뿕 踰꾪궥 ?좊떦 媛??| Auth0 / Firebase Auth (?뚯뀥 濡쒓렇??吏?먯씠 媛뺣젰?섎굹 MVP ?④퀎?먯꽌 媛???λ꼍?쇰줈 ?꾪솚??????곕젮) | $0 (?먯껜 援ы쁽 諛?Firebase Spark 臾대즺 ?쒕룄 李멸퀬, 2026-12-09 ?뺤씤) | ?뺢린 寃곗젣쨌?뚯썝 ?ъ씤???곷┰ ?꾩엯(MS3) ??Supabase Auth ?뚯뀥 濡쒓렇???곕룞 |
-| ?몄뒪??/ 諛고룷 | Render.com (Docker 而⑦뀒?대꼫) + GitHub Pages | 湲곗〈 `Dockerfile` ?ъ뒪泥댄겕? PR ?꾨━酉?諛고룷媛 ?대? 援ъ텞?섏뼱 ?덉뼱 臾댁쨷??移대굹由?寃利?媛??| AWS ECS / Fargate (?뷀꽣?꾨씪?댁쫰 ?뺤옣?깆씠 ?믪쑝??VPC쨌IAM ?ㅼ젙??3???댁긽 ?뚯슂) | $0 (Render Free + GitHub Pages, 2026-12-09 ?뺤씤) | ???몃옒??100GB 珥덇낵 ?먮뒗 臾댁쨷???ㅽ넗?ㅼ??쇰쭅 ?꾩슂 ??Railway/Fly.io ?좊즺 ?곗뼱 ?꾪솚 |
-| 遺꾩꽍 쨌 ?ㅽ뿕 | ?먯껜 SHA-256 Feature Flag (`featureFlags.js`) + GitHub Actions 吏묎퀎 | 11~13二쇱감??寃利앸맂 寃곗젙???댁떛 踰꾪궥怨?二쇨컙 Issue 由ы룷???먮룞?붾? 鍮꾩슜 ?놁씠 利됱떆 ?ъ궗??媛??| LaunchDarkly / PostHog Cloud (?쒓컖????쒕낫?쒓? ?곗닔?섎굹 臾대즺 ?대깽???쒕룄 珥덇낵 ??怨쇨툑 由ъ뒪?? | $0 (?먯껜 ?ㅽ뵂?뚯뒪 肄붾뱶 + GitHub Actions 臾대즺 2,000遺??? 2026-12-09 ?뺤씤) | ?멸렇癒쇳듃蹂??쇰꼸 由ы뵆?덉씠 遺꾩꽍??二?3???댁긽 ?꾩슂?댁?硫?PostHog ??꾪샇?ㅽ똿 ?꾩엯 |
-| CI/CD | GitHub Actions (`shift-left-test.yml`, `validate-prd.yml`) | Jest 而ㅻ쾭由ъ? 80% ?댁긽 媛뺤젣, Playwright E2E, PRD 洹쒓꺽 寃利앹쓣 PR留덈떎 ?먮룞 ?ㅽ뻾 | CircleCI / Jenkins (而ㅼ뒪?곕쭏?댁쭠???먯쑀濡쒖슦??蹂꾨룄 ?щ꼫 ?쒕쾭 愿由?遺?? | $0 (Public ??μ냼 臾댁젣??/ Private ??2,000遺?臾대즺, 2026-12-09 ?뺤씤) | E2E ?뚯뒪??蹂묐젹 ?ㅽ뻾 ?쒓컙??15遺꾩쓣 珥덇낵?섎㈃ ??꾪샇?ㅽ똿 ?щ꼫 寃??|
+| 프론트엔드 | Vanilla JS + HTML/CSS (GitHub Pages) | 기존 10주차 배포 파이프라인을 그대로 재사용해 별도 빌드 지연 없이 2일 내 프로그레스 바 UI 배포 가능 | Next.js on Vercel (SSR과 컴포넌트 생태계가 좋으나 초기 설정 및 번들 빌드 오버헤드 존재) | $0 (GitHub Pages 무료, 2026-12-09 확인) | 상태 관리 화면이 5개 이상으로 늘어나면 MS2에서 React/Vite로 전환 |
+| 백엔드 / API | Node.js 20 (`server/app.js`, `orderService.js`) | 기존 할인·배송비·재고 TDD 모듈과 100% 호환되며 외부 의존성 없이 가볍게 API 확장 가능 | Python FastAPI (데이터 분석 연동에 유리하나 기존 Node.js 코드베이스 재작성 비용 발생) | $0 (Render Free Web Service, 2026-12-09 확인) | 동시 접속자 500명 초과 또는 콜드 스타트 지연 불만 10% 이상 시 유료 플랜($7/월) 전환 |
+| 데이터 저장 | JSONL 파일 로그 + PostgreSQL(Supabase Free 확장 대비) | 초기 10~100명 실험 단계에서 스키마 마이그레이션 없이 이벤트·주문 로그를 즉시 적재하고 Git 추적 가능 | MongoDB Atlas (문서형 저장이 편리하나 관계형 주문/재고 정합성 쿼리에 불리) | $0 (로컬/Git 저장 및 Supabase Free 500MB, 2026-12-09 확인) | 일일 주문 1,000건 초과 또는 다중 인스턴스 스케일아웃 시 Supabase PostgreSQL로 이관 |
+| 인증 | 경량 세션/UUID 토큰 + VIP Allowlist 환경변수 | 비회원·간편 주문을 허용해 첫 구매 이탈을 막고 `userId` 해싱만으로 일관된 실험 버킷 할당 가능 | Auth0 / Firebase Auth (소셜 로그인 지원이 강력하나 MVP 단계에서 가입 장벽으로 전환율 저하 우려) | $0 (자체 구현 및 Firebase Spark 무료 한도 참고, 2026-12-09 확인) | 정기 결제·회원 포인트 적립 도입(MS3) 시 Supabase Auth 소셜 로그인 연동 |
+| 호스팅 / 배포 | Render.com (Docker 컨테이너) + GitHub Pages | 기존 `Dockerfile` 헬스체크와 PR 프리뷰 배포가 이미 구축되어 있어 무중단 카나리 검증 가능 | AWS ECS / Fargate (엔터프라이즈 확장성이 높으나 VPC·IAM 설정에 3일 이상 소요) | $0 (Render Free + GitHub Pages, 2026-12-09 확인) | 월 트래픽 100GB 초과 또는 무중단 오토스케일링 필요 시 Railway/Fly.io 유료 티어 전환 |
+| 분석 · 실험 | 자체 SHA-256 Feature Flag (`featureFlags.js`) + GitHub Actions 집계 | 11~13주차에 검증된 결정적 해싱 버킷과 주간 Issue 리포트 자동화를 비용 없이 즉시 재사용 가능 | LaunchDarkly / PostHog Cloud (시각화 대시보드가 우수하나 무료 이벤트 한도 초과 시 과금 리스크) | $0 (자체 오픈소스 코드 + GitHub Actions 무료 2,000분/월, 2026-12-09 확인) | 세그먼트별 퍼널 리플레이 분석이 주 3회 이상 필요해지면 PostHog 셀프호스팅 도입 |
+| CI/CD | GitHub Actions (`shift-left-test.yml`, `validate-prd.yml`) | Jest 커버리지 80% 이상 강제, Playwright E2E, PRD 규격 검증을 PR마다 자동 실행 | CircleCI / Jenkins (커스터프라이징이 자유로우나 별도 러너 서버 관리 부담) | $0 (Public 저장소 무제한 / Private 월 2,000분 무료, 2026-12-09 확인) | E2E 테스트 병렬 실행 시간이 15분을 초과하면 셀프호스팅 러너 검토 |
 
-### ADR-1: 珥덇린 ?곗씠??諛??ㅽ뿕 怨꾩륫? ?몃? ?좊즺 SaaS ????먯껜 JSONL + GitHub Actions ?뚯씠?꾨씪???ъ슜
-- **?곹솴:** 1??李쎌뾽???덉궛 $0 ?쒖빟 ?띿뿉??2二???MVP瑜?異쒖떆?섍퀬 Feature Flag A/B ?뚯뒪?몄? 二쇨컙 由ы룷?몃? ?먮룞?뷀빐???쒕떎.
-- **寃곗젙:** 11~13二쇱감??寃利앸맂 `server/featureFlags.js`(SHA-256 踰꾪궥)? `logs/experiment-events.jsonl` 援ъ“瑜?洹몃?濡??쒖슜?섍퀬, GitHub Actions媛 ?쇱씪 吏묎퀎 諛?Issue ?앹꽦???섑뻾?쒕떎.
-- **寃곌낵:** ?몃? SDK ?곕룞 ?쒓컙(2??怨?援щ룆 鍮꾩슜???덇컧???듭떖 UI ?ㅽ뿕??吏묒쨷?????덈떎.
-- **?섎룎由?議곌굔:** ?쇱씪 ?대깽??濡쒓렇媛 10,000嫄댁쓣 ?섍굅??鍮꾧컻諛쒖옄 ??먯씠 ?ㅼ떆媛?肄뷀샇??李⑦듃瑜?吏곸젒 議고쉶?댁빞 ????PostHog濡??꾪솚?쒕떎.
+### ADR-1: 초기 데이터 및 실험 계측은 외부 유료 SaaS 대신 자체 JSONL + GitHub Actions 파이프라인 사용
+- **상황:** 1인 창업자 예산 $0 제약 속에서 2주 내 MVP를 출시하고 Feature Flag A/B 테스트와 주간 리포트를 자동화해야 한다.
+- **결정:** 11~13주차에 검증된 `server/featureFlags.js`(SHA-256 버킷)와 `logs/experiment-events.jsonl` 구조를 그대로 활용하고, GitHub Actions가 일일 집계 및 Issue 생성을 수행한다.
+- **결과:** 외부 SDK 연동 시간(2일)과 구독 비용을 절감해 핵심 UI 실험에 집중할 수 있다.
+- **되돌릴 조건:** 일일 이벤트 로그가 10,000건을 넘거나 비개발자 팀원이 실시간 코호트 차트를 직접 조회해야 할 때 PostHog로 전환한다.
 
-## 3. 遺꾩꽍 쨌 ?ㅽ뿕 쨌 Feature Flag
+## 3. 분석 · 실험 · Feature Flag
 
-- **Feature Flag ?쒖뼱:** `FF_FREE_SHIPPING_BAR` 諛?`CANARY_PERCENTAGE`(1% ??10% ??50% ??100%) ?섍꼍 蹂?섎줈 ?좉퇋 ?꾨줈洹몃젅??諛??몄텧 鍮꾩쑉??議곗젅?섍퀬, `/health` ?ㅽ뙣 ??0%濡??먮룞 濡ㅻ갚?쒕떎.
-- **?대깽??怨꾩륫 ?곌껐:** `04-requirements.md` 짠3怨??숈씪?섍쾶 `view_cart_progress`, `click_add_for_free_ship`, `toggle_remote_area`, `complete_purchase` ?대깽?몃? ?섏쭛??`05-metrics.md`??`M1~M4`瑜??먮룞 怨꾩궛?쒕떎.
+- **Feature Flag 제어:** `FF_FREE_SHIPPING_BAR` 및 `CANARY_PERCENTAGE`(1% → 10% → 50% → 100%) 환경 변수로 신규 프로그레스 바 노출 비율을 조절하고, `/health` 실패 시 0%로 자동 롤백한다.
+- **이벤트 계측 연결:** `04-requirements.md` §3과 동일하게 `view_cart_progress`, `click_add_for_free_ship`, `toggle_remote_area`, `complete_purchase` 이벤트를 수집해 `05-metrics.md`의 `M1~M4`를 자동 계산한다.
 
-## 4. 吏湲??섏? ?딆쓣 寃?
+## 4. 지금 하지 않을 것
 
-| ?섏? ?딆쓣 寃?| ?댁쑀 | ?ㅼ떆 寃?좏븷 議곌굔 |
+| 하지 않을 것 | 이유 | 다시 검토할 조건 |
 |---|---|---|
-| 留덉씠?щ줈?쒕퉬??遺꾨━ 諛?Kubernetes ?꾩엯 | ?⑥씪 Node.js 而⑦뀒?대꼫濡?異⑸텇??泥섎━ 媛?ν븯硫??댁쁺 蹂듭옟?꾨쭔 利앷???| MAU 5留?紐??뚰뙆 ?먮뒗 諛깆뿏?????4紐??댁긽 利앹썝 ??|
-| ?ㅼ떆媛?癒몄떊?щ떇 媛쒖씤??異붿쿇 紐⑤뜽 ?숈뒿 | 10~30紐?寃利??④퀎?먯꽌???섎룞 ?먮젅?댁뀡(Wizard of Oz)?쇰줈 媛??寃利?媛??| MS1 ?듦낵 ???붽컙 二쇰Ц ?곗씠??3,000嫄??댁긽 異뺤쟻 ??|
-| iOS / Android ?ㅼ씠?곕툕 ??媛쒕컻 諛??ㅽ넗??諛고룷 | ?ъ궗 湲곌컙(1~2二???BML ?숈뒿 ?띾룄瑜???텛怨?紐⑤컮???뱀쑝濡??듭떖 媛??寃利?媛??| 紐⑤컮????D30 由ы뀗??30% ?댁긽 ?ъ꽦 諛??몄떆 ?뚮┝ ?꾩닔????|
+| 마이크로서비스 분리 및 Kubernetes 도입 | 단일 Node.js 컨테이너로 충분히 처리 가능하며 운영 복잡도만 증가함 | MAU 5만 명 돌파 또는 백엔드 팀원 4명 이상 증원 시 |
+| 실시간 머신러닝 개인화 추천 모델 학습 | 10~30명 검증 단계에서는 수동 큐레이션(Wizard of Oz)으로 가설 검증 가능 | MS1 통과 후 월간 주문 데이터 3,000건 이상 축적 시 |
+| iOS / Android 네이티브 앱 개발 및 스토어 배포 | 심사 기간(1~2주)이 BML 학습 속도를 늦추고 모바일 웹으로 핵심 가설 검증 가능 | 모바일 웹 D30 리텐션 30% 이상 달성 및 푸시 알림 필수화 시 |
