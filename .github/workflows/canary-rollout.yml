@@ -1,0 +1,63 @@
+﻿name: Canary Rollout & Feature Flag Verification
+
+on:
+  push:
+    branches: [ "main", "feat/feature-flags-canary" ]
+    paths:
+      - 'server/**'
+      - 'scripts/canary-rollout.js'
+      - '.github/workflows/canary-rollout.yml'
+  workflow_dispatch:
+    inputs:
+      canary_percentage:
+        description: 'Canary Rollout Percentage (1, 10, 50, 100)'
+        required: true
+        default: '100'
+      simulate_failure:
+        description: 'Simulate Healthcheck Failure for Rollback Test (true/false)'
+        required: true
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  verify-flags-and-canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Canary 1%-10%-50%-100% & Auto-Rollback Verification
+        env:
+          FF_NEW_DASHBOARD_UI: "false"
+          FF_DARK_MODE: "true"
+          CANARY_PERCENTAGE: ${{ github.event.inputs.canary_percentage || '100' }}
+          SIMULATE_UNHEALTHY: ${{ github.event.inputs.simulate_failure || 'false' }}
+        run: |
+          node scripts/canary-rollout.js
+
+      - name: Verify Live HTTP Endpoints (/health, /api/features, /api/track)
+        run: |
+          node server/app.js &
+          SERVER_PID=$!
+          sleep 2
+          curl -fsS "http://localhost:3000/health"
+          echo ""
+          curl -fsS "http://localhost:3000/api/features?userId=eunseo"
+          echo ""
+          curl -fsS "http://localhost:3000/api/track?userId=eunseo&event=checkout_click"
+          echo ""
+          kill $SERVER_PID
+
+      - name: Commit Generated Experiment & Rollout Logs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add logs/
+          git diff --staged --quiet || git commit -m "chore: update experiment and canary rollout logs"
+          git push
