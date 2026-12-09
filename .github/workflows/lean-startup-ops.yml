@@ -1,0 +1,45 @@
+name: Lean Startup Experiment Ops & Weekly Reporting
+
+on:
+  push:
+    branches: [ "main", "feat/lean-startup-experiment" ]
+    paths:
+      - 'scripts/lean-startup-experiment.js'
+      - 'docs/LEAN_STARTUP_EXPERIMENT_AND_DECISION.md'
+      - '.github/workflows/lean-startup-ops.yml'
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  collect-metrics-and-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run 10-Persona Evaluation & 2-Week A/B Metric Collector
+        run: node scripts/lean-startup-experiment.js
+
+      - name: Commit Updated Experiment Data & Weekly Report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add experiments/
+          git diff --staged --quiet || git commit -m "chore(experiment): update 10-persona feedback, 2-week AB metrics, and weekly report"
+          git push
+
+      - name: Publish Weekly Report & Experiment Backlog to GitHub Issues
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "[Lean Startup 주간 실험 리포트] 2주 A/B 테스트 결과 및 Persevere/Pivot 백로그"
+          content-filepath: ./experiments/WEEKLY_REPORT.md
+          labels: lean-startup, experiment-backlog, weekly-report
