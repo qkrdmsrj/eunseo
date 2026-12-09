@@ -1,0 +1,59 @@
+﻿name: Shift-Left Test Automation (Jest Coverage & Playwright E2E)
+
+on:
+  push:
+    branches: [ "main", "feat/shift-left-testing" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  unit-test-and-coverage:
+    name: Jest Unit Tests (>=80% Coverage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Jest with 80% Coverage Threshold
+        run: npm test
+
+      - name: Upload Coverage Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jest-coverage-report
+          path: coverage/
+
+  playwright-e2e:
+    name: Playwright E2E & Failure Screenshot Artifact
+    needs: [unit-test-and-coverage]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies & Chromium
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E Scenarios
+        run: npm run test:e2e
+
+      - name: Upload Failure Screenshots & Traces Artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-screenshots
+          path: test-results/
