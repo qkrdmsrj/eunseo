@@ -1,0 +1,17 @@
+[2026-12-09T09:14:39.149Z] === [1] A/B 테스트 일관성 & 이벤트 추적 검증 시작 ===
+[2026-12-09T09:14:39.152Z] User=eunseo -> Variant=variant_B (bucket=85, consistent=true)
+[2026-12-09T09:14:39.152Z] User=user-101 -> Variant=variant_B (bucket=54, consistent=true)
+[2026-12-09T09:14:39.152Z] User=user-202 -> Variant=variant_B (bucket=58, consistent=true)
+[2026-12-09T09:14:39.152Z] User=vip-999 -> Variant=variant_A (bucket=32, consistent=true)
+[2026-12-09T09:14:39.152Z] User=guest-7 -> Variant=variant_B (bucket=66, consistent=true)
+[2026-12-09T09:14:39.152Z] 
+=== [2] Canary 점진적 롤아웃 (1% -> 10% -> 50% -> 100%) 검증 ===
+[2026-12-09T09:14:39.153Z] [PROMOTE] Canary 1% 배포 성공 (HTTP 200) - 100명 중 1명 활성화
+[2026-12-09T09:14:39.153Z] [PROMOTE] Canary 10% 배포 성공 (HTTP 200) - 100명 중 5명 활성화
+[2026-12-09T09:14:39.154Z] [PROMOTE] Canary 50% 배포 성공 (HTTP 200) - 100명 중 43명 활성화
+[2026-12-09T09:14:39.154Z] [PROMOTE] Canary 100% 배포 성공 (HTTP 200) - 100명 중 100명 활성화
+[2026-12-09T09:14:39.154Z] 
+=== [3] 장애 발생 시 헬스체크 기반 자동 롤백 시나리오 검증 ===
+[2026-12-09T09:14:39.154Z] 현재 Canary 트래픽: 50% 운영 중...
+[2026-12-09T09:14:39.155Z] [ALERT] 헬스체크 실패 감지 (HTTP 500: Error rate threshold exceeded (500 Internal Server Error))
+[2026-12-09T09:14:39.155Z] [AUTO-ROLLBACK COMPLETE] 트래픽 비율을 0% (안정 버전)로 자동 롤백 완료
