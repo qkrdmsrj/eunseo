@@ -1,0 +1,9 @@
+date,user_id,shown,rank1_todo,rank2_todo,rank3_todo,source,accepted,accepted_rank,seconds_to_accept,completed
+2026-11-05,u01,1,t103,t101,t107,woz,1,1,9,1
+2026-11-05,u02,1,t204,t201,t203,woz,1,1,22,1
+2026-11-05,u03,1,t301,t305,t302,woz,0,,,
+2026-11-05,u04,1,t402,t401,t405,woz,1,2,31,1
+2026-11-05,u05,1,t501,t503,t502,woz,1,1,12,0
+2026-11-06,u01,1,t101,t107,t104,woz,1,1,8,1
+2026-11-06,u02,1,t201,t203,t205,woz,0,,,
+2026-11-06,u03,1,t305,t302,t306,fallback,,,,
