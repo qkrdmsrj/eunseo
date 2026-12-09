@@ -40,13 +40,16 @@ jobs:
             ghcr.io/qkrdmsrj/eunseo:sha-${{ github.sha }}
 
       - name: Trigger Cloud Deployment (Render Deploy Hook)
-        if: secrets.RENDER_DEPLOY_HOOK != ''
+        env:
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: |
-          curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+          if [ -n "$HOOK_URL" ]; then
+            curl -fsSL -X POST "$HOOK_URL"
+          fi
 
   healthcheck-monitoring:
     needs: [build-and-deploy]
-    if: always() && secrets.CLOUD_HEALTH_URL != ''
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Wait for container startup
@@ -54,12 +57,17 @@ jobs:
 
       - name: Check Cloud Health Endpoint
         id: health
+        env:
+          HEALTH_URL: ${{ secrets.CLOUD_HEALTH_URL }}
         run: |
-          STATUS=$(curl -s -o response.json -w "%{http_code}" "${{ secrets.CLOUD_HEALTH_URL }}")
+          if [ -z "$HEALTH_URL" ]; then
+            echo "CLOUD_HEALTH_URL is not set"
+            exit 1
+          fi
+          STATUS=$(curl -s -o response.json -w "%{http_code}" "$HEALTH_URL")
           echo "HTTP Status: $STATUS"
           cat response.json
           if [ "$STATUS" != "200" ]; then
-            echo "health_failed=true" >> $GITHUB_OUTPUT
             exit 1
           fi
 
