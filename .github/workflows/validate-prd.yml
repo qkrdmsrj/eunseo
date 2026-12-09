@@ -1,17 +1,19 @@
-# (가점 항목) PR마다 PRD 형식 검증을 자동 실행한다.
-# 강의 Section 08 "GitHub Actions로 메트릭 자동 수집"과 같은 원리:
-# 사람이 잊어도 파이프라인이 규격 위반을 잡는다.
 name: Validate PRD
 
 on:
   pull_request:
+    branches: [ "main" ]
     paths:
       - "docs/prd/**"
-      - ".claude/skills/lean-prd/scripts/**"
+      - ".claude/skills/lean-prd/**"
   push:
-    branches: [main]
+    branches: [ "main", "feat/week18-lean-prd-skill" ]
     paths:
       - "docs/prd/**"
+      - ".claude/skills/lean-prd/**"
+
+permissions:
+  contents: write
 
 jobs:
   validate:
@@ -21,9 +23,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate PRD structure
+      - name: Validate PRD structure (--strict)
         run: |
-          python3 .claude/skills/lean-prd/scripts/validate_prd.py docs/prd | tee docs/prd/VALIDATION.txt
+          python3 .claude/skills/lean-prd/scripts/validate_prd.py docs/prd --strict | tee docs/prd/VALIDATION.txt
+      - name: Commit VALIDATION.txt Report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/prd/VALIDATION.txt
+          git diff --staged --quiet || git commit -m "chore(prd): update validate_prd.py strict validation output"
+          git push
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@v4
