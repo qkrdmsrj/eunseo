@@ -16,3 +16,12 @@
 {"timestamp":"2026-12-09T09:15:45.795Z","userId":"guest-7","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{}}
 {"timestamp":"2026-12-09T09:15:47.849Z","userId":"eunseo","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{"flags":{"new_dashboard_ui":true,"ai_recommendation":false,"dark_mode_theme":false,"express_checkout":false}}}
 {"timestamp":"2026-12-09T09:15:47.856Z","userId":"eunseo","experimentName":"checkout_button_color","variant":"variant_B","eventType":"checkout_click","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"eunseo","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"eunseo","experimentName":"checkout_button_color","variant":"variant_B","eventType":"conversion_purchase","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"user-101","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"user-202","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"vip-999","experimentName":"checkout_button_color","variant":"variant_A","eventType":"exposure","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"vip-999","experimentName":"checkout_button_color","variant":"variant_A","eventType":"conversion_purchase","metadata":{}}
+{"timestamp":"2026-12-09T09:27:41.045Z","userId":"guest-7","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{}}
+{"timestamp":"2026-12-09T09:27:43.103Z","userId":"eunseo","experimentName":"checkout_button_color","variant":"variant_B","eventType":"exposure","metadata":{"flags":{"new_dashboard_ui":true,"ai_recommendation":false,"dark_mode_theme":false,"express_checkout":false}}}
+{"timestamp":"2026-12-09T09:27:43.109Z","userId":"eunseo","experimentName":"checkout_button_color","variant":"variant_B","eventType":"checkout_click","metadata":{}}
