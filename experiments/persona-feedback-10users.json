@@ -1,0 +1,208 @@
+{
+  "experimentTitle": "Lean Startup User Scenario & Persona Evaluation (N=10)",
+  "generatedAt": "2026-12-09T09:35:16.505Z",
+  "totalPersonas": 10,
+  "averageSatisfaction": 4.44,
+  "results": [
+    {
+      "personaId": "persona-01",
+      "name": "김서연 (22세, 대학생 자취생)",
+      "behaviorPattern": "가성비 중시 · 쿠폰 필수 적용 · 모바일 빠른 결제 선호",
+      "assignedVariant": "variant_B",
+      "activeFlags": {
+        "new_dashboard_ui": true,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 36000,
+        "discountAmount": 3600,
+        "shippingFee": 3000,
+        "totalPayable": 35400
+      },
+      "satisfactionScore": 4.5,
+      "qualitativeFeedback": "초록색 구매 버튼(variant_B)이 직관적이라 바로 눌렀어요. 다만 5만원 이상 무료배송 기준이 장바구니 상단에 미리 보이면 더 좋을 것 같아요."
+    },
+    {
+      "personaId": "persona-02",
+      "name": "박준혁 (34세, IT기업 팀장 · VIP 단골)",
+      "behaviorPattern": "시간 절약 최우선 · 원클릭 빠른 결제 · 대량 정기 구매",
+      "assignedVariant": "variant_A",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": true
+      },
+      "orderResult": {
+        "subtotal": 64000,
+        "discountAmount": 16000,
+        "shippingFee": 3000,
+        "totalPayable": 51000
+      },
+      "satisfactionScore": 5,
+      "qualitativeFeedback": "VIP 전용 express_checkout 플래그 덕분에 결제 단계가 크게 줄어 15초 만에 주문했습니다. 기존 파란 버튼보다 시인성이 훨씬 좋습니다."
+    },
+    {
+      "personaId": "persona-03",
+      "name": "최지훈 (29세, 지하철 출퇴근 직장인)",
+      "behaviorPattern": "한 손 모바일 조작 · 네트워크 지연 민감 · 이탈률 높음",
+      "assignedVariant": "variant_A",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 15000,
+        "discountAmount": 0,
+        "shippingFee": 3000,
+        "totalPayable": 18000
+      },
+      "satisfactionScore": 3.8,
+      "qualitativeFeedback": "출근길 한 손으로 누르기에 하단 고정 CTA 버튼 위치가 편했습니다. 배송비 3,000원이 마지막 단계에서 추가되어 잠깐 망설였습니다."
+    },
+    {
+      "personaId": "persona-04",
+      "name": "강하늘 (41세, 제주 거주 프리랜서)",
+      "behaviorPattern": "도서산간 배송비 민감 · 상세 정보 꼼꼼히 확인",
+      "assignedVariant": "variant_B",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 56000,
+        "discountAmount": 5600,
+        "shippingFee": 3000,
+        "totalPayable": 53400
+      },
+      "satisfactionScore": 4,
+      "qualitativeFeedback": "도서산간 추가 배송비 계산은 정확하지만, 지역 선택 시 예상 배송비 배지가 즉시 표시되면 이탈이 줄어들 듯합니다."
+    },
+    {
+      "personaId": "persona-05",
+      "name": "이정숙 (58세, 퇴직 교사 · 시니어 사용자)",
+      "behaviorPattern": "큰 글씨 및 높은 명도 대비 선호 · 안내 문구 의존도 높음",
+      "assignedVariant": "variant_B",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 55000,
+        "discountAmount": 0,
+        "shippingFee": 0,
+        "totalPayable": 55000
+      },
+      "satisfactionScore": 4.6,
+      "qualitativeFeedback": "다크모드보다 밝은 화면에서 대비가 뚜렷한 버튼 라벨('지금 바로 구매')이 헷갈리지 않고 안심이 됩니다."
+    },
+    {
+      "personaId": "persona-06",
+      "name": "정민재 (26세, 앱테크/쿠폰 헌터)",
+      "behaviorPattern": "최대 할인율 테스트 · 여러 쿠폰 조합 시도 · 가격 비교",
+      "assignedVariant": "variant_A",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 45000,
+        "discountAmount": 9000,
+        "shippingFee": 3000,
+        "totalPayable": 39000
+      },
+      "satisfactionScore": 4.4,
+      "qualitativeFeedback": "할인 금액이 실시간으로 차감되어 보이는 점이 만족스럽습니다. 적용 가능한 최대 할인 쿠폰 자동 추천 기능이 있으면 완벽하겠습니다."
+    },
+    {
+      "personaId": "persona-07",
+      "name": "한소희 (31세, 디자인 스튜디오 대표 · VIP)",
+      "behaviorPattern": "UI/UX 심미성 민감 · 신규 대시보드 베타 테스터",
+      "assignedVariant": "variant_B",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": true
+      },
+      "orderResult": {
+        "subtotal": 60000,
+        "discountAmount": 9000,
+        "shippingFee": 0,
+        "totalPayable": 51000
+      },
+      "satisfactionScore": 4.9,
+      "qualitativeFeedback": "신규 대시보드 UI와 개선된 구매 버튼 컬러 조화가 깔끔합니다. 브랜드 신뢰감이 올라가 재방문 의향이 높습니다."
+    },
+    {
+      "personaId": "persona-08",
+      "name": "오태양 (24세, 충동구매형 트렌드 소비자)",
+      "behaviorPattern": "AI 추천 상품 클릭률 높음 · 탐색 후 즉시 결제",
+      "assignedVariant": "variant_A",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 44000,
+        "discountAmount": 0,
+        "shippingFee": 3000,
+        "totalPayable": 47000
+      },
+      "satisfactionScore": 4.3,
+      "qualitativeFeedback": "AI 추천 영역에서 바로 장바구니로 넘어가는 흐름이 매끄럽습니다. 결제 완료 후 연관 상품 추천도 자연스럽네요."
+    },
+    {
+      "personaId": "persona-09",
+      "name": "윤서진 (37세, 신중한 첫 구매 학부모)",
+      "behaviorPattern": "재고 수량 및 환불 규정 확인 · 여러 번 페이지 왕복",
+      "assignedVariant": "variant_B",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 35000,
+        "discountAmount": 3500,
+        "shippingFee": 3000,
+        "totalPayable": 34500
+      },
+      "satisfactionScore": 4.1,
+      "qualitativeFeedback": "품절 임박 재고가 정확히 검증되어 주문 실패가 없는 점이 좋았습니다. 결제 버튼 아래에 간단한 안심 환불 안내 문구가 있으면 좋겠습니다."
+    },
+    {
+      "personaId": "persona-10",
+      "name": "송현우 (28세, 백엔드 개발자 · 파워유저)",
+      "behaviorPattern": "다크모드 선호 · API 응답 속도 및 오류 처리 민감",
+      "assignedVariant": "variant_A",
+      "activeFlags": {
+        "new_dashboard_ui": false,
+        "ai_recommendation": false,
+        "dark_mode_theme": false,
+        "express_checkout": false
+      },
+      "orderResult": {
+        "subtotal": 80000,
+        "discountAmount": 16000,
+        "shippingFee": 0,
+        "totalPayable": 64000
+      },
+      "satisfactionScore": 4.8,
+      "qualitativeFeedback": "Feature Flag 전환 시 깜빡임 없이 일관된 variant가 유지되고, API 응답 속도도 빨라 쾌적하게 테스트했습니다."
+    }
+  ]
+}
