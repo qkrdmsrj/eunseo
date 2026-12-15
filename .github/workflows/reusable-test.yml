@@ -1,4 +1,4 @@
-﻿name: Reusable Test Workflow
+name: Reusable Test Workflow
 
 on:
   workflow_call:
@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python & Dependencies
         uses: ./.github/actions/setup-python-deps
